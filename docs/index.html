@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormaFace — Material 3 &amp; Pixel Watch Studio для Redmi Watch 6 Active</title>
+  <meta name="description" content="Конструктор и галерея циферблатов в стиле Google Pixel и Material 3 Expressive для Redmi Watch 6 Active (390×450 AMOLED) с безопасным экспортом для Mi Fitness и EasyFace." />
+  <link rel="icon" type="image/png" href="./assets/formaface-icon.png" />
+
+  <!-- Typography & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
+
+  <!-- Official Material Web (https://github.com/material-components/material-web) via esm.run Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Top App Header -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/formaface-icon.png" alt="FormaFace Icon" class="brand-icon" />
+        <div class="brand-text">
+          <span class="brand-title">FormaFace</span>
+          <span class="brand-sub">Redmi Watch 6 Active • 390×450</span>
+        </div>
+      </a>
+
+      <nav class="top-actions" aria-label="Навигация">
+        <md-text-button href="#studio">Студия</md-text-button>
+        <md-text-button href="#install">Установка</md-text-button>
+        <md-text-button href="#safety">Защита</md-text-button>
+        <md-icon-button id="theme-mode-btn" title="Переключить тему сайта" aria-label="Переключить светлую или тёмную тему">
+          <span class="material-symbols-rounded" id="theme-mode-icon">light_mode</span>
+        </md-icon-button>
+        <md-filled-button href="#download">
+          <span class="material-symbols-rounded" slot="icon">download</span>
+          Скачать APK
+        </md-filled-button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <md-assist-chip label="Создано на Material Web • material-components/material-web">
+          <span class="material-symbols-rounded" slot="icon">auto_awesome</span>
+        </md-assist-chip>
+
+        <h1 class="hero-title">Эстетика Google Pixel и Material 3 для <span class="accent-text">Redmi Watch 6 Active</span></h1>
+
+        <p class="hero-desc">
+          Конструктор циферблатов на базе <strong>Jetpack Compose</strong> с 15 фигурами Material 3 Expressive,
+          культовыми стилями Pixel (<em>Concentric, Big Time, Pilot, Shapes</em>), чёрно-белым Always-On Display (OPR ≤ 10%)
+          и бесшовным экспортом в <strong>Mi Fitness</strong> без конфликтов BLE.
+        </p>
+
+        <div class="hero-cta-row">
+          <md-filled-button href="#studio">
+            <span class="material-symbols-rounded" slot="icon">watch</span>
+            Попробовать конструктор
+          </md-filled-button>
+          <md-filled-tonal-button href="https://github.com" target="_blank" rel="noopener">
+            <span class="material-symbols-rounded" slot="icon">code</span>
+            GitHub + Auto APK
+          </md-filled-tonal-button>
+          <md-outlined-button id="hero-shortcut-demo-btn">
+            <span class="material-symbols-rounded" slot="icon">fitness_center</span>
+            Тест шорткатов
+          </md-outlined-button>
+        </div>
+
+        <div class="hero-metrics">
+          <md-outlined-card class="metric-card">
+            <div class="metric-inner">
+              <strong>390×450</strong>
+              <span>AMOLED 1 Гц PNG</span>
+            </div>
+          </md-outlined-card>
+          <md-outlined-card class="metric-card">
+            <div class="metric-inner">
+              <strong>15 фигур</strong>
+              <span>Material 3 Expressive</span>
+            </div>
+          </md-outlined-card>
+          <md-outlined-card class="metric-card">
+            <div class="metric-inner">
+              <strong>OPR ≤ 10%</strong>
+              <span>Ч/Б Защита AOD</span>
+            </div>
+          </md-outlined-card>
+        </div>
+      </div>
+
+      <!-- Interactive Pixel Watch Live Preview Stage -->
+      <div class="hero-watch-stage" id="studio">
+        <md-elevated-card class="watch-stage-card">
+          <div class="stage-header">
+            <div>
+              <div class="stage-eyebrow" id="stage-layout-badge">Pixel Concentric</div>
+              <h2 class="stage-title" id="stage-preset-title">Синий Индиго • 390×450</h2>
+            </div>
+            <label class="aod-switch-row">
+              <span>AOD Ч/Б</span>
+              <md-switch id="aod-switch" aria-label="Режим Always-On Display"></md-switch>
+            </label>
+          </div>
+
+          <div class="watch-hardware-wrap">
+            <div class="watch-bezel" id="watch-bezel">
+              <div class="watch-screen" id="watch-screen">
+                <!-- Dynamically rendered Crisp SVG Watchface -->
+                <svg id="watch-svg" viewBox="0 0 390 450" role="img" aria-label="Интерактивный циферблат Redmi Watch 6 Active"></svg>
+                <!-- Interactive Hotspots for Complication Shortcuts -->
+                <div class="watch-hotspots" id="watch-hotspots">
+                  <button class="hotspot hotspot-top" data-shortcut="CALENDAR" title="Открыть шорткат: Календарь"></button>
+                  <button class="hotspot hotspot-bl" data-shortcut="WORKOUT" title="Открыть шорткат: Тренировка"></button>
+                  <button class="hotspot hotspot-br" data-shortcut="HEART_RATE" title="Открыть шорткат: Пульс"></button>
+                </div>
+              </div>
+              <button class="watch-crown" id="watch-crown-btn" title="Нажмите, чтобы переключить экран и Ч/Б AOD" aria-label="Боковая кнопка часов"></button>
+            </div>
+          </div>
+
+          <p class="watch-hint">
+            <span class="material-symbols-rounded">touch_app</span>
+            Нажмите на виджет на часах или боковую кнопку для теста шорткатов и AOD
+          </p>
+        </md-elevated-card>
+      </div>
+    </section>
+
+    <!-- Live Material Web Controls Panel -->
+    <section class="container studio-controls-section">
+      <md-filled-card class="controls-card">
+        <div class="controls-grid">
+          <div class="control-block">
+            <h3>1. Стиль Google Pixel Watch</h3>
+            <md-chip-set id="layout-chips">
+              <md-filter-chip label="Pixel Concentric" data-layout="KINETIC_RING" selected></md-filter-chip>
+              <md-filter-chip label="Pixel Big Time" data-layout="STACKED_EXPRESSIVE"></md-filter-chip>
+              <md-filter-chip label="Pixel Shapes M3" data-layout="PILL_SPLIT"></md-filter-chip>
+              <md-filter-chip label="Pixel Pilot Аналог" data-layout="ANALOG_CAPSULE"></md-filter-chip>
+              <md-filter-chip label="Pixel Minimal" data-layout="EDITORIAL_MINIMAL"></md-filter-chip>
+            </md-chip-set>
+          </div>
+
+          <div class="control-block">
+            <h3>2. Фигуры Material 3 Expressive</h3>
+            <md-chip-set id="shape-chips">
+              <md-filter-chip label="Круг" data-shape="CIRCLE" selected></md-filter-chip>
+              <md-filter-chip label="Клевер 4" data-shape="CLOVER"></md-filter-chip>
+              <md-filter-chip label="Звезда M3" data-shape="SCALLOP_STAR"></md-filter-chip>
+              <md-filter-chip label="Печенье 9" data-shape="COOKIE_9"></md-filter-chip>
+              <md-filter-chip label="Арка M3" data-shape="ARCH"></md-filter-chip>
+              <md-filter-chip label="Кристалл" data-shape="GEM"></md-filter-chip>
+              <md-filter-chip label="Щит M3" data-shape="SHIELD"></md-filter-chip>
+            </md-chip-set>
+          </div>
+
+          <div class="control-block">
+            <h3>3. Динамическая палитра Material You (меняет весь сайт!)</h3>
+            <md-chip-set id="palette-chips">
+              <md-filter-chip label="Pixel Шалфей" data-palette="sage" selected></md-filter-chip>
+              <md-filter-chip label="Pixel Индиго" data-palette="indigo"></md-filter-chip>
+              <md-filter-chip label="Pixel Коралл" data-palette="coral"></md-filter-chip>
+              <md-filter-chip label="Pixel Небо" data-palette="sky"></md-filter-chip>
+              <md-filter-chip label="Лаванда Soft" data-palette="lavender"></md-filter-chip>
+            </md-chip-set>
+          </div>
+
+          <div class="control-block">
+            <h3>4. Интерактивные шорткаты</h3>
+            <md-chip-set id="shortcut-chips">
+              <md-assist-chip label="Тренировка" data-shortcut="WORKOUT">
+                <span class="material-symbols-rounded" slot="icon">fitness_center</span>
+              </md-assist-chip>
+              <md-assist-chip label="Пульс" data-shortcut="HEART_RATE">
+                <span class="material-symbols-rounded" slot="icon">favorite</span>
+              </md-assist-chip>
+              <md-assist-chip label="Таймер" data-shortcut="TIMER">
+                <span class="material-symbols-rounded" slot="icon">timer</span>
+              </md-assist-chip>
+              <md-assist-chip label="Будильник" data-shortcut="ALARM">
+                <span class="material-symbols-rounded" slot="icon">alarm</span>
+              </md-assist-chip>
+            </md-chip-set>
+          </div>
+        </div>
+      </md-filled-card>
+    </section>
+
+    <!-- Installation & Compatibility Section (md-tabs) -->
+    <section class="container section-block" id="install">
+      <div class="section-head">
+        <h2>Совместимость и Установка на Redmi Watch 6 Active</h2>
+        <p>Честная архитектура для HyperOS RTOS без риска брика и без конфликта с официальным Mi Fitness.</p>
+      </div>
+
+      <md-outlined-card class="tabs-card">
+        <md-tabs id="guide-tabs" aria-label="Способы установки">
+          <md-primary-tab active>
+            <span class="material-symbols-rounded" slot="icon">photo_library</span>
+            Mi Fitness Фото (1 клик)
+          </md-primary-tab>
+          <md-primary-tab>
+            <span class="material-symbols-rounded" slot="icon">folder_zip</span>
+            EasyFace / .FPRJ
+          </md-primary-tab>
+          <md-primary-tab>
+            <span class="material-symbols-rounded" slot="icon">bluetooth_connected</span>
+            Связь с Mi Fitness
+          </md-primary-tab>
+        </md-tabs>
+
+        <div class="tab-panels" id="tab-panels">
+          <div class="tab-panel active" data-tab="0">
+            <div class="steps-grid">
+              <div class="step-pill">
+                <span class="step-num">1</span>
+                <h4>Создайте стиль</h4>
+                <p>Выберите пресет Google Pixel или настройте фигуру Material 3, цвета и шорткаты в редакторе FormaFace.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">2</span>
+                <h4>Нажмите «На часы»</h4>
+                <p>Приложение автоматически проверит 390×450 sRGB PNG и сохранит обои в альбом <code>Pictures/FormaFace</code> без лишних разрешений.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">3</span>
+                <h4>Примените в Mi Fitness</h4>
+                <p>FormaFace сразу откроет Mi Fitness. Перейдите в <em>Циферблаты → Фото</em>, выберите свежий файл и синхронизируйте с часами.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab="1">
+            <div class="steps-grid">
+              <div class="step-pill">
+                <span class="step-num">1</span>
+                <h4>Полный проект .fprj</h4>
+                <p>Кнопка экспорта ZIP формирует валидный <code>project.fprj</code> + <code>AOD/AOD.fprj</code> с метаданными <code>refreshRateHz="1"</code>.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">2</span>
+                <h4>Поддержка шорткатов</h4>
+                <p>Каждый <code>&lt;Widget&gt;</code> тег содержит привязку <code>shortcut="WORKOUT|HEART_RATE|ALARM|..."</code> для сторонних сборщиков EasyFace.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">3</span>
+                <h4>Бюджет памяти ≤ 2.4 МБ</h4>
+                <p>Плоские sRGB-ресурсы исключают переполнение RAM на чипсете Actions ATS3085S4 при распаковке.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab="2">
+            <div class="steps-grid">
+              <div class="step-pill">
+                <span class="step-num">1</span>
+                <h4>Автообнаружение без обрыва</h4>
+                <p>FormaFace находит уже сопряжённые часы в системном GATT и не перебивает канал связи официального Mi Fitness.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">2</span>
+                <h4>Щадящий приоритет BLE</h4>
+                <p>Автоподбор MTU (512 → 247 → 185) и режим Read-Only позволяют считывать заряд <code>Battery Service</code> без сбоев уведомлений.</p>
+              </div>
+              <div class="step-pill">
+                <span class="step-num">3</span>
+                <h4>1 Гц без мигания</h4>
+                <p>На AMOLED-экранах часов отключены неподдерживаемые 60fps-анимации: только статичные слои или секундный тик.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </md-outlined-card>
+    </section>
+
+    <!-- Anti-Brick & Architecture Guarantees -->
+    <section class="container section-block" id="safety">
+      <div class="section-head">
+        <h2>Трёхуровневая защита от брика и 120 FPS UI</h2>
+        <p>Никаких случайных сбоев прошивки и максимальная плавность интерфейса.</p>
+      </div>
+
+      <div class="features-grid">
+        <md-filled-tonal-card class="feature-card">
+          <div class="feature-inner">
+            <span class="material-symbols-rounded feature-icon">shield_with_heart</span>
+            <h3>Zero Raw BLE Flashing</h3>
+            <p>Запрещена запись сырых байтов в системные GATT-характеристики. Вы всегда защищены от окирпичивания часов.</p>
+            <md-linear-progress value="1"></md-linear-progress>
+          </div>
+        </md-filled-tonal-card>
+
+        <md-filled-tonal-card class="feature-card">
+          <div class="feature-inner">
+            <span class="material-symbols-rounded feature-icon">contrast</span>
+            <h3>Пиксельный контроль AOD OPR</h3>
+            <p>Упаковщик попиксельно считает долю зажжённых диодов в Ч/Б Always-On Display и блокирует всё выше 10% от выгорания.</p>
+            <md-linear-progress value="0.07"></md-linear-progress>
+          </div>
+        </md-filled-tonal-card>
+
+        <md-filled-tonal-card class="feature-card">
+          <div class="feature-inner">
+            <span class="material-symbols-rounded feature-icon">speed</span>
+            <h3>Кэширование Path &amp; 120 FPS</h3>
+            <p>Миниатюры используют статичный рендер с <code>drawWithCache</code> и GPU <code>graphicsLayer</code> без лишних таймеров при скролле.</p>
+            <md-linear-progress value="0.96"></md-linear-progress>
+          </div>
+        </md-filled-tonal-card>
+      </div>
+    </section>
+
+    <!-- Download / GitHub CI Section -->
+    <section class="container section-block" id="download">
+      <md-filled-card class="download-banner">
+        <div class="download-inner">
+          <img src="./assets/formaface-icon.png" alt="FormaFace App Icon" class="download-icon" />
+          <div class="download-copy">
+            <h2>Готовы установить FormaFace на Android?</h2>
+            <p>
+              GitHub Actions автоматически собирает готовый APK-файл (<code>FormaFace-debug-apk</code>) при каждом коммите
+              и публикует релиз при создании тега <code>v*</code>.
+            </p>
+          </div>
+          <div class="download-btns">
+            <md-filled-button href="../README.md">
+              <span class="material-symbols-rounded" slot="icon">menu_book</span>
+              Документация README
+            </md-filled-button>
+            <md-outlined-button id="copy-gradle-btn">
+              <span class="material-symbols-rounded" slot="icon">terminal</span>
+              ./gradlew assembleDebug
+            </md-outlined-button>
+          </div>
+        </div>
+      </md-filled-card>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>FormaFace Studio • Создано с <a href="https://github.com/material-components/material-web" target="_blank" rel="noopener">material-components/material-web</a> &amp; Jetpack Compose</p>
+  </footer>
+
+  <!-- Interactive Material Web Shortcut Dialog -->
+  <md-dialog id="shortcut-dialog">
+    <div slot="headline" id="dialog-title">Шорткат: Тренировка</div>
+    <form slot="content" id="dialog-form" method="dialog">
+      <p id="dialog-desc" class="dialog-text"></p>
+      <div class="dialog-preview-box" id="dialog-widget-box"></div>
+    </form>
+    <div slot="actions">
+      <md-text-button form="dialog-form" value="close">Закрыть</md-text-button>
+      <md-filled-tonal-button id="dialog-action-btn">Запустить</md-filled-tonal-button>
+    </div>
+  </md-dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

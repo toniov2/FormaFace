@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">FormaFace</string>
+
+    <!-- Navigation -->
+    <string name="nav_gallery">Галерея</string>
+    <string name="nav_editor">Редактор</string>
+    <string name="nav_watch">Часы</string>
+
+    <!-- Gallery & Hero -->
+    <string name="hero_badge">Redmi Watch 6 Active • 390×450 HyperOS</string>
+    <string name="hero_title">FormaFace Studio</string>
+    <string name="hero_subtitle">Эстетичные Material 3 циферблаты (1 Гц) без конфликтов с Mi Fitness</string>
+    <string name="action_create_watchface">Создать циферблат</string>
+    <string name="action_install_to_watch">Проверить макет</string>
+    <string name="action_export_bin">Экспорт пакета</string>
+    <string name="action_export_wallpaper">Фон для Mi Fitness</string>
+    <string name="action_edit">Настроить</string>
+    <string name="action_duplicate">Дублировать</string>
+    <string name="action_delete">Удалить</string>
+
+    <!-- Categories -->
+    <string name="filter_all">Все</string>
+    <string name="filter_expressive">Material 3</string>
+    <string name="filter_analog">Аналоговые</string>
+    <string name="filter_fitness">Фитнес</string>
+    <string name="filter_aod">AMOLED / AOD</string>
+    <string name="filter_custom">Мои проекты</string>
+
+    <!-- Watch Connection & Compatibility -->
+    <string name="watch_tab_title">Совместимость и Защита</string>
+    <string name="watch_scan_start">Найти Redmi Watch</string>
+    <string name="watch_scan_stop">Остановить поиск</string>
+    <string name="watch_compat_title">Улучшенная совместимость</string>
+    <string name="watch_compat_coexist">Совместно с Mi Fitness (без обрыва связи)</string>
+    <string name="watch_compat_mtu">Автоподбор MTU (512 → 247 → 185)</string>
+    <string name="watch_compat_priority">Щадящий приоритет BLE (не мешать звонкам)</string>
+    <string name="watch_compat_phy">Поддержка быстрого канала 2M PHY</string>
+    <string name="watch_compat_safeguard">Защита от брика (строго чтение + проверка OPR)</string>
+    <string name="watch_permission_title">Нужен доступ к Bluetooth</string>
+    <string name="watch_permission_desc">Разрешите поиск устройств поблизости, чтобы определять активное подключение к Mi Fitness и безопасно считывать заряд/ПО часов.</string>
+    <string name="watch_permission_grant">Разрешить Bluetooth</string>
+    <string name="watch_no_bt">Bluetooth выключен или недоступен. Вы можете свободно создавать циферблаты, экспортировать 390×450 PNG для Mi Fitness и проекты .fprj.</string>
+
+    <!-- Editor -->
+    <string name="editor_title">Конструктор FormaFace</string>
+    <string name="editor_save">Сохранить</string>
+    <string name="editor_preview_aod">AOD режим</string>
+    <string name="editor_preview_active">Активный экран</string>
+    <string name="editor_pick_photo">Выбрать фото</string>
+    <string name="editor_clear_photo">Убрать фото</string>
+
+    <!-- Accessibility -->
+    <string name="cd_watch_preview">Интерактивный предпросмотр циферблата Redmi Watch 6 Active (1 Гц)</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_favorite">Добавить в избранное</string>
+    <string name="cd_crown_button">Боковая кнопка часов — переключить экран и AOD</string>
+</resources>

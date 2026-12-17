@@ -1,0 +1,6 @@
+{
+  "name": "FormaFace",
+  "description": "Эстетичный Material 3 Expressive редактор циферблатов для Redmi Watch 6 Active с защитой от брика и совместной работой с Mi Fitness",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
