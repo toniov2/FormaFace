@@ -24,16 +24,30 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <uses-feature
         android:name="android.hardware.bluetooth_le"
         android:required="false" />
 
-    <!-- Allow detecting and opening Mi Fitness / Notify safely without QUERY_ALL_PACKAGES -->
+    <!-- Allow detecting and opening Mi Fitness / Clock / Calendar safely without QUERY_ALL_PACKAGES -->
     <queries>
         <package android:name="com.xiaomi.wearable" />
         <package android:name="com.mc.miband1" />
         <package android:name="nodomain.freeyourgadget.gadgetbridge" />
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_TIMERS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALENDAR" />
+        </intent>
     </queries>
 
     <application

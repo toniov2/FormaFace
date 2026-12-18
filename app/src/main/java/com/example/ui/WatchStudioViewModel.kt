@@ -229,26 +229,48 @@ class WatchStudioViewModel(application: Application) : AndroidViewModel(applicat
     _editorDraft.update(transform)
   }
 
-  fun saveDraft() {
+  private fun prepareSavedDraftConfig(): WatchfaceConfig {
     val current = _editorDraft.value
-    val toSave =
-      if (current.isBuiltIn) {
-        current.copy(
-          id = "custom_${UUID.randomUUID().toString().take(8)}",
-          name = "${current.name} (Копия)",
-          category = WatchfaceCategory.CUSTOM,
-          isBuiltIn = false,
-          updatedAt = System.currentTimeMillis(),
-        )
-      } else {
-        current.copy(category = WatchfaceCategory.CUSTOM, updatedAt = System.currentTimeMillis())
-      }
+    return if (current.isBuiltIn) {
+      current.copy(
+        id = "custom_${UUID.randomUUID().toString().take(8)}",
+        name = "${current.name} (Копия)",
+        category = WatchfaceCategory.CUSTOM,
+        isBuiltIn = false,
+        updatedAt = System.currentTimeMillis(),
+      )
+    } else {
+      current.copy(category = WatchfaceCategory.CUSTOM, updatedAt = System.currentTimeMillis())
+    }
+  }
 
+  fun saveDraft() {
+    val toSave = prepareSavedDraftConfig()
+    _editorDraft.value = toSave
+    _selectedWatchfaceId.value = toSave.id
     viewModelScope.launch {
       repository.save(toSave)
-      _editorDraft.value = toSave
-      _selectedWatchfaceId.value = toSave.id
       _events.emit(UiToastEvent.Message("Циферблат «${toSave.name}» сохранён"))
+    }
+  }
+
+  fun saveDraftAndExportWallpaper() {
+    val toSave = prepareSavedDraftConfig()
+    _editorDraft.value = toSave
+    _selectedWatchfaceId.value = toSave.id
+    viewModelScope.launch {
+      repository.save(toSave)
+      exportMiFitnessWallpaper(toSave)
+    }
+  }
+
+  fun saveDraftAndExportProject() {
+    val toSave = prepareSavedDraftConfig()
+    _editorDraft.value = toSave
+    _selectedWatchfaceId.value = toSave.id
+    viewModelScope.launch {
+      repository.save(toSave)
+      exportMiCreateProject(toSave)
     }
   }
 
@@ -271,6 +293,11 @@ class WatchStudioViewModel(application: Application) : AndroidViewModel(applicat
     if (watchface.isBuiltIn) return
     viewModelScope.launch {
       repository.delete(watchface.id)
+      if (_selectedWatchfaceId.value == watchface.id) {
+        val fallback =
+          watchfaces.value.firstOrNull { it.id != watchface.id } ?: BuiltInWatchfaces.defaults.first()
+        _selectedWatchfaceId.value = fallback.id
+      }
       _events.emit(UiToastEvent.Message("Удалён «${watchface.name}»"))
     }
   }
@@ -415,8 +442,7 @@ class WatchStudioViewModel(application: Application) : AndroidViewModel(applicat
   }
 
   override fun onCleared() {
-    bleManager.stopScan()
-    bleManager.disconnect()
+    bleManager.release()
     super.onCleared()
   }
 }

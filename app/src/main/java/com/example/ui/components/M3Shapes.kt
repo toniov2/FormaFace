@@ -236,8 +236,12 @@ fun CachedM3ShapeCanvas(
   Spacer(
     modifier =
       modifier.drawWithCache {
-        val cachedPath = buildM3ExpressivePath(shape, size.width, size.height, cornerRoundness)
-        onDrawBehind { drawPath(cachedPath, color = color) }
+        if (size.width <= 0f || size.height <= 0f) {
+          onDrawBehind {}
+        } else {
+          val cachedPath = buildM3ExpressivePath(shape, size.width, size.height, cornerRoundness)
+          onDrawBehind { drawPath(cachedPath, color = color) }
+        }
       },
   )
 }
@@ -251,8 +255,12 @@ fun M3ShapePreviewIcon(
   Spacer(
     modifier =
       modifier.size(28.dp).drawWithCache {
-        val cachedPath = buildM3ExpressivePath(shape, size.width, size.height, cornerRoundness = 0.80f)
-        onDrawBehind { drawPath(cachedPath, color = color) }
+        if (size.width <= 0f || size.height <= 0f) {
+          onDrawBehind {}
+        } else {
+          val cachedPath = buildM3ExpressivePath(shape, size.width, size.height, cornerRoundness = 0.80f)
+          onDrawBehind { drawPath(cachedPath, color = color) }
+        }
       },
   )
 }

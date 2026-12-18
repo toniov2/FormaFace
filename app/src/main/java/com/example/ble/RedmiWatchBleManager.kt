@@ -22,6 +22,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -475,11 +476,11 @@ class RedmiWatchBleManager(private val context: Context) {
     log("BLE-канал освобождён для Mi Fitness без разрыва связи")
   }
 
-  private fun closeGattOnly() {
+  private fun closeGattOnly(skipDisconnect: Boolean = false) {
     pendingReads.clear()
     activeGatt?.let { gatt ->
       runCatching {
-        gatt.disconnect()
+        if (!skipDisconnect) gatt.disconnect()
         gatt.close()
       }
     }
@@ -505,6 +506,12 @@ class RedmiWatchBleManager(private val context: Context) {
         statusText = "",
       )
     }
+  }
+
+  fun release() {
+    stopScanInternal()
+    disconnect()
+    scope.cancel()
   }
 
   fun recordSafetyVerification(report: SafetyCheckReport) {
@@ -549,7 +556,7 @@ class RedmiWatchBleManager(private val context: Context) {
               gatt.discoverServices()
             }
           } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-            closeGattOnly()
+            closeGattOnly(skipDisconnect = true)
             if (isSnapshotMode && status == 0) {
               _state.update { it.copy(phase = BleConnectionPhase.COEXISTING_MI_FITNESS) }
             } else if (status == 133 || status == 19) {
@@ -704,8 +711,14 @@ class RedmiWatchBleManager(private val context: Context) {
   }
 
   private fun readNextCharacteristic(gatt: BluetoothGatt) {
-    val next = pendingReads.removeFirstOrNull() ?: return
-    gatt.readCharacteristic(next)
+    while (pendingReads.isNotEmpty()) {
+      val next = pendingReads.removeFirstOrNull() ?: break
+      val dispatched = runCatching { gatt.readCharacteristic(next) }.getOrDefault(false)
+      if (dispatched) return
+    }
+    if (isSnapshotMode) {
+      finishSnapshotAndReleaseGatt()
+    }
   }
 
   private fun buildDiscoveredDevice(

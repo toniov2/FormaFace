@@ -80,7 +80,7 @@
             <span class="material-symbols-rounded" slot="icon">watch</span>
             Попробовать конструктор
           </md-filled-button>
-          <md-filled-tonal-button href="https://github.com" target="_blank" rel="noopener">
+          <md-filled-tonal-button id="github-repo-btn" href="#download">
             <span class="material-symbols-rounded" slot="icon">code</span>
             GitHub + Auto APK
           </md-filled-tonal-button>
@@ -347,13 +347,13 @@
             </p>
           </div>
           <div class="download-btns">
-            <md-filled-button href="../README.md">
+            <md-filled-button id="docs-guide-btn" href="#install">
               <span class="material-symbols-rounded" slot="icon">menu_book</span>
-              Документация README
+              Инструкция по установке
             </md-filled-button>
             <md-outlined-button id="copy-gradle-btn">
               <span class="material-symbols-rounded" slot="icon">terminal</span>
-              ./gradlew assembleDebug
+              <span id="copy-gradle-label">./gradlew assembleDebug</span>
             </md-outlined-button>
           </div>
         </div>

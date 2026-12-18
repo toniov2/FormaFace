@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.model.BuiltInWatchfaces
+import com.example.model.ClockLayoutStyle
 import com.example.model.ComplicationType
 import com.example.model.M3ShapeStyle
 import com.example.model.MaterialPalettes
@@ -29,5 +30,18 @@ class ExampleUnitTest {
     assertEquals(450, RedmiWatchProfile.REDMI_WATCH_6_ACTIVE.heightPx)
     assertEquals(15, M3ShapeStyle.entries.size)
     assertTrue(MaterialPalettes.presets.size >= 14)
+  }
+
+  @Test
+  fun custom_accent_and_layouts_are_valid() {
+    val base = BuiltInWatchfaces.defaults.first()
+    val customHex = 0xFFFFB4A9L
+    val overridden = base.copy(customAccentHex = customHex).resolvedPalette()
+    assertEquals(customHex, overridden.primaryHex)
+
+    ClockLayoutStyle.entries.forEach { layout ->
+      assertTrue(layout.labelRu.isNotBlank())
+      assertTrue(layout.descriptionRu.isNotBlank())
+    }
   }
 }

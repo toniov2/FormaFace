@@ -303,6 +303,8 @@ private fun TimerShortcutContent() {
   var remainingSeconds by remember { mutableIntStateOf(180) }
   var running by remember { mutableStateOf(false) }
 
+  var launchError by remember { mutableStateOf(false) }
+
   LaunchedEffect(running) {
     while (running && remainingSeconds > 0) {
       delay(1000L)
@@ -339,6 +341,13 @@ private fun TimerShortcutContent() {
         text = "%02d:%02d".format(remainingSeconds / 60, remainingSeconds % 60),
         style = MaterialTheme.typography.displayMedium,
       )
+      if (launchError) {
+        Text(
+          text = "Системные «Часы» недоступны — используйте таймер выше.",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.error,
+        )
+      }
       Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
         ExpressiveBounceButton(
           onClick = { running = !running },
@@ -348,9 +357,9 @@ private fun TimerShortcutContent() {
         }
         ExpressiveTonalButton(
           onClick = {
-            runCatching {
-              context.startActivity(Intent(AlarmClock.ACTION_SHOW_TIMERS))
-            }
+            val intent =
+              Intent(AlarmClock.ACTION_SHOW_TIMERS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            launchError = runCatching { context.startActivity(intent) }.isFailure
           },
           modifier = Modifier.weight(1f),
         ) {
@@ -366,10 +375,14 @@ private fun TimerShortcutContent() {
 @Composable
 private fun AlarmShortcutContent() {
   val context = LocalContext.current
+  var launchError by remember { mutableStateOf(false) }
+
   Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
     ExpressiveBounceButton(
       onClick = {
-        runCatching { context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS)) }
+        val intent =
+          Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        launchError = runCatching { context.startActivity(intent) }.isFailure
       },
       modifier = Modifier.fillMaxWidth(),
     ) {
@@ -386,8 +399,9 @@ private fun AlarmShortcutContent() {
                 putExtra(AlarmClock.EXTRA_HOUR, h)
                 putExtra(AlarmClock.EXTRA_MINUTES, m)
                 putExtra(AlarmClock.EXTRA_MESSAGE, "FormaFace")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
               }
-            runCatching { context.startActivity(intent) }
+            launchError = runCatching { context.startActivity(intent) }.isFailure
           },
           modifier = Modifier.weight(1f),
         ) {
@@ -395,12 +409,20 @@ private fun AlarmShortcutContent() {
         }
       }
     }
+    if (launchError) {
+      Text(
+        text = "Приложение «Часы» не найдено на этом устройстве.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.error,
+      )
+    }
   }
 }
 
 @Composable
 private fun CalendarShortcutContent() {
   val context = LocalContext.current
+  var launchError by remember { mutableStateOf(false) }
   val formattedDate =
     remember {
       SimpleDateFormat("EEEE, d MMMM yyyy", Locale.forLanguageTag("ru")).format(Date())
@@ -417,10 +439,19 @@ private fun CalendarShortcutContent() {
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
       )
+      if (launchError) {
+        Text(
+          text = "Приложение «Календарь» не установлено.",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.error,
+        )
+      }
       ExpressiveTonalButton(
         onClick = {
-          val intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR)
-          runCatching { context.startActivity(intent) }
+          val intent =
+            Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR)
+              .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+          launchError = runCatching { context.startActivity(intent) }.isFailure
         },
         modifier = Modifier.fillMaxWidth(),
       ) {

@@ -57,7 +57,6 @@ data class SafetyCheckReport(
 data class ExportedWatchfaceBundle(
   val wallpaperPngFile: File,
   val miCreateZipFile: File,
-  val previewBitmap: Bitmap,
   val safetyReport: SafetyCheckReport,
 )
 
@@ -81,7 +80,7 @@ object WatchfacePackager {
     profile: RedmiWatchProfile,
     watchBatteryPercent: Int?,
   ): ExportedWatchfaceBundle {
-    val bgBitmap = renderBackgroundBitmap(config, profile)
+    val bgBitmap = renderBackgroundBitmap(context, config, profile)
     val aodBitmap = renderAodBitmap(config, profile)
     val previewBitmap = renderFullPreviewBitmap(config, profile, bgBitmap)
 
@@ -159,11 +158,11 @@ object WatchfacePackager {
 
     bgBitmap.recycle()
     aodBitmap.recycle()
+    previewBitmap.recycle()
 
     return ExportedWatchfaceBundle(
       wallpaperPngFile = wallpaperPngFile,
       miCreateZipFile = zipFile,
-      previewBitmap = previewBitmap,
       safetyReport = report,
     )
   }
@@ -218,7 +217,11 @@ object WatchfacePackager {
     return (lit.toFloat() / pixels.size.coerceAtLeast(1)) * 100f
   }
 
-  private fun renderBackgroundBitmap(config: WatchfaceConfig, profile: RedmiWatchProfile): Bitmap {
+  private fun renderBackgroundBitmap(
+    context: Context,
+    config: WatchfaceConfig,
+    profile: RedmiWatchProfile,
+  ): Bitmap {
     val w = profile.widthPx
     val h = profile.heightPx
     val bmp = createBitmap(w, h)
@@ -243,7 +246,37 @@ object WatchfacePackager {
         paint.alpha = 110
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
       }
-      BackgroundEffect.TONAL_MESH, BackgroundEffect.AURORA_WAVES, BackgroundEffect.CUSTOM_PHOTO -> {
+      BackgroundEffect.CUSTOM_PHOTO -> {
+        val loadedPhoto = loadCenterCroppedPhoto(context, config.customPhotoUri, w, h)
+        if (loadedPhoto != null) {
+          canvas.drawBitmap(loadedPhoto, 0f, 0f, null)
+          loadedPhoto.recycle()
+          paint.shader =
+            LinearGradient(
+              0f,
+              0f,
+              0f,
+              h.toFloat(),
+              intArrayOf(Color.argb(72, 0, 0, 0), Color.argb(164, 0, 0, 0)),
+              null,
+              Shader.TileMode.CLAMP,
+            )
+          canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        } else {
+          paint.shader =
+            LinearGradient(
+              0f,
+              0f,
+              0f,
+              h.toFloat(),
+              intArrayOf(palette.surfaceContainerHex.toInt(), Color.BLACK),
+              null,
+              Shader.TileMode.CLAMP,
+            )
+          canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        }
+      }
+      BackgroundEffect.TONAL_MESH, BackgroundEffect.AURORA_WAVES -> {
         paint.shader =
           LinearGradient(
             0f,
@@ -465,11 +498,64 @@ object WatchfacePackager {
     return bmp
   }
 
+  private fun loadCenterCroppedPhoto(
+    context: Context,
+    uriString: String?,
+    targetW: Int,
+    targetH: Int,
+  ): Bitmap? {
+    if (uriString.isNullOrBlank()) return null
+    val uri = runCatching { android.net.Uri.parse(uriString) }.getOrNull() ?: return null
+    return runCatching {
+      val boundsOpts = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+      context.contentResolver.openInputStream(uri)?.use { stream ->
+        android.graphics.BitmapFactory.decodeStream(stream, null, boundsOpts)
+      }
+      var sample = 1
+      if (boundsOpts.outWidth > 0 && boundsOpts.outHeight > 0) {
+        while ((boundsOpts.outWidth / (sample * 2)) >= targetW &&
+          (boundsOpts.outHeight / (sample * 2)) >= targetH
+        ) {
+          sample *= 2
+        }
+      }
+      val decodeOpts =
+        android.graphics.BitmapFactory.Options().apply {
+          inSampleSize = sample
+          inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+      val decoded =
+        context.contentResolver.openInputStream(uri)?.use { stream ->
+          android.graphics.BitmapFactory.decodeStream(stream, null, decodeOpts)
+        } ?: return@runCatching null
+
+      val scale = kotlin.math.max(targetW.toFloat() / decoded.width, targetH.toFloat() / decoded.height)
+      val drawW = decoded.width * scale
+      val drawH = decoded.height * scale
+      val left = (targetW - drawW) / 2f
+      val top = (targetH - drawH) / 2f
+      val out = createBitmap(targetW, targetH)
+      val c = Canvas(out)
+      val dst = RectF(left, top, left + drawW, top + drawH)
+      c.drawBitmap(decoded, null, dst, Paint(Paint.FILTER_BITMAP_FLAG))
+      decoded.recycle()
+      out
+    }.getOrNull()
+  }
+
+  private fun escapeXmlAttr(value: String): String =
+    value
+      .replace("&", "&amp;")
+      .replace("\"", "&quot;")
+      .replace("'", "&apos;")
+      .replace("<", "&lt;")
+      .replace(">", "&gt;")
+
   private fun buildFprjXml(config: WatchfaceConfig, profile: RedmiWatchProfile): String {
-    val safeName = config.name.replace("\"", "").replace("<", "").replace(">", "")
+    val safeName = escapeXmlAttr(config.name)
     return """
       <?xml version="1.0" encoding="utf-8"?>
-      <WatchFace name="$safeName" device="${profile.displayName}" width="${profile.widthPx}" height="${profile.heightPx}" refreshRateHz="1">
+      <WatchFace name="$safeName" device="${escapeXmlAttr(profile.displayName)}" width="${profile.widthPx}" height="${profile.heightPx}" refreshRateHz="1">
         <Screen>
           <Image name="background" src="images/bg.png" x="0" y="0" width="${profile.widthPx}" height="${profile.heightPx}" />
           <DigitalTime name="time_hhmm" x="${profile.widthPx / 2}" y="${(profile.heightPx * 0.46).toInt()}" format24="${config.use24Hour}" updateHz="1" />
@@ -482,7 +568,7 @@ object WatchfacePackager {
   }
 
   private fun buildAodFprjXml(config: WatchfaceConfig, profile: RedmiWatchProfile): String {
-    val safeName = config.name.replace("\"", "").replace("<", "").replace(">", "")
+    val safeName = escapeXmlAttr(config.name)
     return """
       <?xml version="1.0" encoding="utf-8"?>
       <WatchFaceAOD name="${safeName}_AOD" width="${profile.widthPx}" height="${profile.heightPx}" brightness="${(config.aodBrightness * 100).toInt()}" maxOprPercent="10">

@@ -84,6 +84,7 @@ import com.example.R
 import com.example.ble.BleConnectionPhase
 import com.example.ble.CompatibilitySettings
 import com.example.ble.WatchConnectionState
+import com.example.model.BuiltInWatchfaces
 import com.example.model.M3ShapeStyle
 import com.example.model.MaterialPalettes
 import com.example.model.WatchShortcutAction
@@ -138,7 +139,9 @@ fun GalleryScreen(
 
   val activeWatchface =
     remember(watchfaces, selectedWatchfaceId) {
-      watchfaces.firstOrNull { it.id == selectedWatchfaceId } ?: watchfaces.first()
+      watchfaces.firstOrNull { it.id == selectedWatchfaceId }
+        ?: watchfaces.firstOrNull()
+        ?: BuiltInWatchfaces.defaults.first()
     }
 
   val gridState = rememberLazyGridState()

@@ -312,7 +312,9 @@ function bindChipGroup(containerId, attr, onSelect) {
   const chips = Array.from(group.querySelectorAll('md-filter-chip'));
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      chips.forEach((c) => { c.selected = c === chip; });
+      queueMicrotask(() => {
+        chips.forEach((c) => { c.selected = c === chip; });
+      });
       onSelect(chip.getAttribute(attr));
     });
   });
@@ -375,11 +377,24 @@ document.addEventListener('DOMContentLoaded', () => {
     themeIcon.textContent = next === 'light' ? 'dark_mode' : 'light_mode';
   });
 
+  const repoBtn = document.getElementById('github-repo-btn');
+  if (repoBtn && window.location.hostname.endsWith('.github.io')) {
+    const owner = window.location.hostname.split('.')[0];
+    const repo = window.location.pathname.split('/').filter(Boolean)[0];
+    if (owner && repo) {
+      repoBtn.setAttribute('href', `https://github.com/${owner}/${repo}`);
+      repoBtn.setAttribute('target', '_blank');
+      repoBtn.setAttribute('rel', 'noopener');
+    }
+  }
+
   document.getElementById('copy-gradle-btn').addEventListener('click', () => {
     navigator.clipboard?.writeText('./gradlew assembleDebug');
-    const btn = document.getElementById('copy-gradle-btn');
-    btn.textContent = 'Скопировано!';
-    setTimeout(() => { btn.textContent = './gradlew assembleDebug'; }, 1800);
+    const label = document.getElementById('copy-gradle-label');
+    if (label) {
+      label.textContent = 'Скопировано!';
+      setTimeout(() => { label.textContent = './gradlew assembleDebug'; }, 1800);
+    }
   });
 
   renderWatchface();

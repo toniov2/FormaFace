@@ -65,6 +65,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.model.BuiltInWatchfaces
 import com.example.model.WatchShortcutAction
 import com.example.ui.OnboardingState
 import com.example.ui.UiToastEvent
@@ -119,7 +120,12 @@ fun WatchStudioApp(viewModel: WatchStudioViewModel = viewModel()) {
     viewModel.events.collect { event ->
       when (event) {
         is UiToastEvent.Message -> snackbarHostState.showSnackbar(event.text)
-        is UiToastEvent.SharePackage -> context.startActivity(event.intent)
+        is UiToastEvent.SharePackage -> {
+          runCatching { context.startActivity(event.intent) }
+            .onFailure {
+              snackbarHostState.showSnackbar("Не найдено приложение для открытия файла или Mi Fitness")
+            }
+        }
       }
     }
   }
@@ -178,7 +184,9 @@ fun WatchStudioApp(viewModel: WatchStudioViewModel = viewModel()) {
         }
 
         val selectedWatchface =
-          watchfaces.firstOrNull { it.id == selectedWatchfaceId } ?: watchfaces.first()
+          watchfaces.firstOrNull { it.id == selectedWatchfaceId }
+            ?: watchfaces.firstOrNull()
+            ?: BuiltInWatchfaces.defaults.first()
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
           val useRail = maxWidth >= 600.dp
@@ -308,14 +316,8 @@ fun WatchStudioApp(viewModel: WatchStudioViewModel = viewModel()) {
                     useDynamicColor = useDynamicColor,
                     onUpdateDraft = viewModel::updateDraft,
                     onSaveDraft = viewModel::saveDraft,
-                    onExportWallpaper = {
-                      viewModel.saveDraft()
-                      viewModel.exportMiFitnessWallpaper(editorDraft)
-                    },
-                    onExportMiCreateZip = {
-                      viewModel.saveDraft()
-                      viewModel.exportMiCreateProject(editorDraft)
-                    },
+                    onExportWallpaper = viewModel::saveDraftAndExportWallpaper,
+                    onExportMiCreateZip = viewModel::saveDraftAndExportProject,
                     onToggleAod = viewModel::toggleAodPreview,
                     onShortcutClick = { action -> activeShortcutSheet = action },
                     onUpdateTelemetry = viewModel::updateTelemetry,

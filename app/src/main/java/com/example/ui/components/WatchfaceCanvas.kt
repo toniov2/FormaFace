@@ -163,7 +163,8 @@ fun RedmiWatch6ActivePreview(
   onWatchTap: (() -> Unit)? = null,
   onShortcutClick: ((WatchShortcutAction) -> Unit)? = null,
 ) {
-  val needsSecondTick = !telemetry.isAodPreview && config.secondsStyle != SecondsStyle.HIDDEN
+  val needsSecondTick =
+    !telemetry.isAodPreview && (config.secondsStyle != SecondsStyle.HIDDEN || config.pulseColon)
   var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
   LaunchedEffect(needsSecondTick) {
